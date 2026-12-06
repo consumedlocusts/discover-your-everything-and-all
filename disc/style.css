@@ -432,7 +432,16 @@ textarea {
 } /* ★ poopoo */
 .bg-state3 {
   background-image: url("assets/w.the");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 } /* ★ poopoo */
 .bg-state9 {
   background-image: url("assets/Untitled-1.png");
+  background-color: #000;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 } /* ★ do */
