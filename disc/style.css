@@ -428,7 +428,10 @@ textarea {
   background-attachment: fixed;
 }
 .bg-state1 {
-  background-image: url("assets/thethe.png");
+  background-image: url("assets/bbbbb.png");
+} /* ★ poopoo */
+.bg-state2 {
+  background-image: url("assets/w.png");
 } /* ★ poopoo */
 .bg-state9 {
   background-image: url("assets/Untitled-1.png");
