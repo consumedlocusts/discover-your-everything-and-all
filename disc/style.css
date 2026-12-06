@@ -419,3 +419,17 @@ textarea {
     font-size: 10px;
   }
 }
+.bg-state1,
+.bg-state9 {
+  background-color: #000;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+.bg-state1 {
+  background-image: url("assets/thethe.png");
+} /* ★ poopoo */
+.bg-state9 {
+  background-image: url("assets/Untitled-1.png");
+} /* ★ do */
