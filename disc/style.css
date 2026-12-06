@@ -1,3 +1,4 @@
+/* 1990s personal homepage / bargain-bin web quiz aesthetic
 body {
   margin: 0;
   padding: 0;
@@ -16,8 +17,405 @@ img {
   object-position: bottom;
 }
 p {
-  border: 7px solid rgb(129, 14, 14);
-  padding: 20px 30px;
+  border: 2px solid rgb(129, 14, 14);
+  padding: 10px 10px;
   width: 95vw;
   flex: 1;
+}
+ */
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Press+Start+2P&display=swap");
+
+:root {
+  --bg: #000080;
+  --panel: #c0c0c0;
+  --ink: #000000;
+  --blue: #0000ee;
+  --pink: #ff00ff;
+  --lime: #00ff00;
+  --yellow: #ffff00;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 18px;
+  color: var(--ink);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 16px;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 5px 5px;
+}
+main {
+  width: min(100%, 820px);
+  min-height: calc(100vh - 36px);
+  margin: 0 auto;
+  padding: 18px;
+  background: var(--panel);
+  border: 4px ridge #fff;
+  box-shadow: 8px 8px 0 #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 9px;
+  margin-bottom: 25px;
+  background: #000080;
+  color: #fff;
+  border: 2px outset #ddd;
+  font:
+    bold 12px "Courier Prime",
+    "Courier New",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kicker {
+  color: #800080;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: underline;
+  font-size: 13px;
+}
+h1,
+h2 {
+  font-family: "Courier Prime", "Courier New", monospace;
+  color: #000080;
+  font-weight: bold;
+  letter-spacing: -0.04em;
+  text-shadow: 2px 2px #fff;
+}
+h1 {
+  font-size: clamp(34px, 7vw, 70px);
+  line-height: 0.98;
+  margin: 15px 0 20px;
+}
+h2 {
+  font-size: clamp(27px, 5vw, 46px);
+  line-height: 1.05;
+  margin: 13px 0 22px;
+}
+p {
+  max-width: 650px;
+  line-height: 1.45;
+}
+.small {
+  font-size: 12px;
+  color: #444;
+}
+button,
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  min-height: 44px;
+  color: #000;
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  border-radius: 0;
+  font:
+    bold 14px "Courier Prime",
+    "Courier New",
+    monospace;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:active,
+.next:active {
+  border-style: inset;
+  transform: translate(1px, 1px);
+}
+button:hover,
+.next:hover {
+  color: #fff;
+  background: #000080;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 700px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field.full {
+  grid-column: 1/-1;
+}
+label {
+  font-weight: bold;
+  font-size: 13px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 2px inset #fff;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font:
+    16px "Courier Prime",
+    "Courier New",
+    monospace;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px dotted #f0f;
+}
+textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+.option {
+  position: relative;
+}
+.option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.option span {
+  display: block;
+  min-width: 120px;
+  padding: 12px 16px;
+  text-align: center;
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.option input:checked + span {
+  background: #ffff00;
+  border-style: inset;
+  color: #800080;
+}
+.image-placeholder {
+  min-height: 180px;
+  margin: 22px 0;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #000080;
+  font-weight: bold;
+  background: repeating-linear-gradient(
+    45deg,
+    #ddd,
+    #ddd 8px,
+    #eee 8px,
+    #eee 16px
+  );
+  border: 3px dashed #800080;
+}
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ornament {
+  font:
+    bold 100px Georgia,
+    serif;
+  color: #f0f;
+  text-shadow: 3px 3px #000080;
+  line-height: 0.8;
+}
+.distorted {
+  font-family: "Courier Prime", "Courier New", monospace;
+  color: #f0f;
+  text-shadow: 2px 2px #000;
+}
+.truth {
+  font:
+    bold 18px "Courier Prime",
+    "Courier New",
+    monospace;
+  text-transform: uppercase;
+}
+.center {
+  text-align: center;
+  align-items: center;
+}
+.center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+.dark {
+  color: #00ff00;
+  background: #000;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 0, 0.08) 0px,
+    rgba(0, 255, 0, 0.08) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+.dark main {
+  color: #00ff00;
+  background: #080808;
+  border: 4px ridge #666;
+  box-shadow: 8px 8px 0 #000;
+}
+.dark .topline {
+  color: #000;
+  background: #00ff00;
+  border-color: #aaa;
+}
+.dark h1,
+.dark h2,
+.dark .distorted {
+  color: #00ff00;
+  text-shadow: 2px 2px #008000;
+}
+.dark .kicker,
+.dark .small {
+  color: #9f9;
+}
+.dark .next,
+.dark button {
+  color: #000;
+  background: #c0c0c0;
+  border-color: #fff;
+}
+.dark .next:hover,
+.dark button:hover {
+  color: #fff;
+  background: #800080;
+}
+.dark .option span {
+  color: #000;
+}
+.dark .option input:checked + span {
+  background: #ff0;
+  color: #000;
+}
+.loading-track {
+  height: 14px;
+  width: min(100%, 620px);
+  margin: 30px auto 12px;
+  border: 2px inset #aaa;
+  background: #222;
+}
+.loading-bar {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(
+    90deg,
+    #0f0,
+    #0f0 8px,
+    #080 8px,
+    #080 12px
+  );
+  transition: width 0.4s linear;
+}
+.popup {
+  position: fixed;
+  z-index: 3;
+  width: 190px;
+  padding: 12px;
+  background: #ffffcc;
+  color: #000;
+  border: 3px outset #fff;
+  box-shadow: 4px 4px 0 #000;
+  font:
+    12px "Courier Prime",
+    "Courier New",
+    monospace;
+  animation: flicker 2.4s infinite;
+}
+.popup strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #f00;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.25;
+  }
+  54% {
+    opacity: 1;
+  }
+}
+.result-note {
+  display: none;
+  margin-top: 22px;
+  color: #f0f;
+  font-weight: bold;
+}
+.reveal {
+  display: block;
+}
+.pay {
+  font:
+    bold clamp(42px, 9vw, 90px) "Courier Prime",
+    "Courier New",
+    monospace;
+  color: #f00;
+  text-shadow: 3px 3px #ff0;
+  line-height: 0.95;
+}
+.inspiration {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #800080;
+}
+@media (max-width: 620px) {
+  body {
+    padding: 7px;
+  }
+  main {
+    padding: 13px;
+    min-height: calc(100vh - 14px);
+  }
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+  .field.full {
+    grid-column: auto;
+  }
+  .topline {
+    font-size: 10px;
+  }
 }
